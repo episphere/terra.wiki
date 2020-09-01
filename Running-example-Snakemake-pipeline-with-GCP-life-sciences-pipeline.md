@@ -1,4 +1,4 @@
-There are several steps
+There are several steps, you will need a service account with the right permissions, a compute node that runs Snakemake workflow manager, and your input data on a GCP bucket. 
 
 It follows the steps described here:
 https://snakemake.readthedocs.io/en/stable/executor_tutorial/google_lifesciences.html
