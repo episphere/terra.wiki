@@ -45,7 +45,7 @@ snakemake --google-lifesciences --default-remote-prefix <your-gcp-bucket>/snakem
 ```
 
 ### Watch the progress
-You will be able to see your job running on gcp lifesciences pipeline by 
+You will be able to see your job running on gcp lifesciences pipeline by using its API
 `gcloud beta lifesciences operations list`
 and you can watch its progress by
 `gcloud beta lifesciences operations describe projects/<your-project-id>/locations/us/operations/<pipeline-run-id>`
