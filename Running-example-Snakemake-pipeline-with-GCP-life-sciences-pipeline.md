@@ -10,8 +10,13 @@ Create a service account with the following roles:
 * Service Account User
 * Cloud Life Sciences Workflows Runner
 
-### Create a minimum VM or use Google Cloud Shell, or use your own computer
+### Create a minimum VM instance or use Google Cloud Shell, or use your own computer
 It might be easier to use a VM, we have already created one with the proper set up for testing. Google Cloud Shell is also convenient but it only has 5GB storage and has automatic timeouts. If you are using your own computer you will have to install gcloud cli. This node needs to be on because it acts as the workflow manager. If you want to run the Snakemake workflow manager and its job on GCP, you can do so via kubernetes on GCP (and not use the google life sciences pipeline). 
+
+To create a GCP VM, you can do it on the console or use gcloud cli, this is an example of getting a 1 core small VM with 10GB (default) boot disk with Ubuntu 20.04 LTS
+```
+gcloud beta compute --project=<your-project-id> instances create <name-of-the-instance> --zone=us-east4-c --machine-type=n1-standard-1  --image=ubuntu-2004-focal-v20200810 --image-project=ubuntu-os-cloud 
+```
 
 On the compute node of your choice, install Snakemake via conda:
 ```
