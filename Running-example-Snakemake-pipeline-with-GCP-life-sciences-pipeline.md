@@ -11,7 +11,7 @@ Create a service account with the following roles:
 * Cloud Life Sciences Workflows Runner
 
 ### Create a minimum VM or use Google Cloud Shell, or use your own computer
-It might be easier to use a VM, we have already created one with the proper set up for testing. Google Cloud Shell is also convenient but it only has 5GB storage and has automatic timeouts. If you are using your own computer you will have to install gcloud cli.
+It might be easier to use a VM, we have already created one with the proper set up for testing. Google Cloud Shell is also convenient but it only has 5GB storage and has automatic timeouts. If you are using your own computer you will have to install gcloud cli. This node needs to be on because it acts as the workflow manager. If you want to run the Snakemake workflow manager and its job on GCP, you can do so via kubernetes on GCP (and not use the google life sciences pipeline). 
 
 On the compute node of your choice, install Snakemake via conda:
 ```
@@ -50,5 +50,6 @@ You will be able to see your job running on gcp lifesciences pipeline by using i
 and you can watch its progress by
 `gcloud beta lifesciences operations describe projects/<your-project-id>/locations/us/operations/<pipeline-run-id>`
 
-### Not tested
+### To be tested
 * Not sure if it works with --use-singularity option
+* Right now the final result, i.e. the input for rules all is downloaded to the compute node that Snakemake is used, which in our case is plots/quals.svg, not sure if it can stay on the google bucket instead
