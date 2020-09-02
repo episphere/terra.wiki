@@ -45,9 +45,41 @@ gsutil rsync -r data <your-gcp-bucket>/snakemake-testing-data
 ```
 
 ### Run the pipeline
+Run it with conda environment
 ```
 snakemake --google-lifesciences --default-remote-prefix <your-gcp-bucket>/snakemake-testing-data --use-conda --google-lifesciences-region us-east1
 ```
+
+It also works if you specify a container image for the rule, e.g. if we change 
+```
+rule samtools_index:
+    input:
+        "sorted_reads/{sample}.bam"
+    output:
+        "sorted_reads/{sample}.bam.bai"
+    conda:
+        "environment.yaml"
+    shell:
+        "samtools index {input}"
+```
+To
+
+```
+rule samtools_index:
+    input:
+        "sorted_reads/{sample}.bam"
+    output:
+        "sorted_reads/{sample}.bam.bai"
+    container:
+        "docker://biocontainers/samtools:v1.9-4-deb_cv1"
+    shell:
+        "samtools index {input}"
+```
+We can run the pipeline with the `--use-singularity` option
+```
+snakemake --google-lifesciences --default-remote-prefix dceg-pipeline-test/snakemake-testing-data --use-conda --use-singularity  --google-lifesciences-region us-east1
+```
+
 
 ### Watch the progress
 You will be able to see your job running on gcp lifesciences pipeline by using its API
@@ -56,5 +88,4 @@ and you can watch its progress by
 `gcloud beta lifesciences operations describe projects/<your-project-id>/locations/us/operations/<pipeline-run-id>`
 
 ### To be tested
-* Not sure if it works with --use-singularity option
 * Right now the final result, i.e. the input for rules all is downloaded to the compute node that Snakemake is used, which in our case is plots/quals.svg, not sure if it can stay on the google bucket instead
